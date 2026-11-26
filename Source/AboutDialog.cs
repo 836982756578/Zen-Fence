@@ -16,11 +16,11 @@ namespace Zen
     public class AboutDialog : Window
     {
         public const string DeveloperGitHubUrl = "https://github.com/836982756578";
-        public const string ProjectGitHubUrl = "https://github.com/836982756578/Zen";
+        public const string ProjectGitHubUrl = "https://github.com/836982756578/Zen-Fence";
 
         public AboutDialog()
         {
-            Title = "Zen Fence Hakkında";
+            Title = Lang.T("About Zen Fence", "Zen Fence Hakkında");
             Width = 460;
             SizeToContent = SizeToContent.Height;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
@@ -82,14 +82,14 @@ namespace Zen
             StackPanel titleGroup = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             TextBlock titleBlock = new TextBlock
             {
-                Text = "Zen Fence - Masaüstü Düzenleyici",
+                Text = Lang.T("Zen Fence - Desktop Organizer", "Zen Fence - Masaüstü Düzenleyici"),
                 FontWeight = FontWeights.Bold,
                 FontSize = 16,
                 Foreground = Brushes.White
             };
             TextBlock versionBlock = new TextBlock
             {
-                Text = "Sürüm: v1.0.1  •  Geliştirici: Serkan ŞENTÜRK",
+                Text = Lang.T("Version: v1.0.1  •  Developer: Serkan ŞENTÜRK", "Sürüm: v1.0.1  •  Geliştirici: Serkan ŞENTÜRK"),
                 FontSize = 11.5,
                 Foreground = new SolidColorBrush(Color.FromRgb(160, 165, 180)),
                 Margin = new Thickness(0, 2, 0, 0)
@@ -97,6 +97,20 @@ namespace Zen
             titleGroup.Children.Add(titleBlock);
             titleGroup.Children.Add(versionBlock);
             Grid.SetColumn(titleGroup, 1);
+
+            StackPanel headerRight = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
+            Button langToggleBtn = CreateModernButton(Lang.IsEnglish ? "EN / TR" : "TR / EN", Color.FromRgb(42, 50, 72), Color.FromRgb(130, 200, 255));
+            langToggleBtn.Height = 24;
+            langToggleBtn.Padding = new Thickness(8, 0, 8, 0);
+            langToggleBtn.FontSize = 10.5;
+            langToggleBtn.Margin = new Thickness(0, 0, 6, 0);
+            langToggleBtn.Click += (s, e) =>
+            {
+                Lang.Toggle();
+                Close();
+                AboutDialog refreshed = new AboutDialog();
+                refreshed.ShowDialog();
+            };
 
             Button closeX = new Button
             {
@@ -111,11 +125,13 @@ namespace Zen
                 VerticalAlignment = VerticalAlignment.Top
             };
             closeX.Click += (s, e) => Close();
-            Grid.SetColumn(closeX, 2);
+            headerRight.Children.Add(langToggleBtn);
+            headerRight.Children.Add(closeX);
+            Grid.SetColumn(headerRight, 2);
 
             headerGrid.Children.Add(logoBlock);
             headerGrid.Children.Add(titleGroup);
-            headerGrid.Children.Add(closeX);
+            headerGrid.Children.Add(headerRight);
             stack.Children.Add(headerGrid);
 
             // Separator
@@ -138,7 +154,7 @@ namespace Zen
 
             TextBlock devHeader = new TextBlock
             {
-                Text = "🌟 Geliştirici & Telif Hakkı",
+                Text = Lang.T("🌟 Developer & Copyright", "🌟 Geliştirici & Telif Hakkı"),
                 FontWeight = FontWeights.SemiBold,
                 FontSize = 12.5,
                 Foreground = new SolidColorBrush(Color.FromRgb(240, 240, 255)),
@@ -146,7 +162,7 @@ namespace Zen
             };
             TextBlock devCopyright = new TextBlock
             {
-                Text = "Telif Hakkı: © 2026 Serkan ŞENTÜRK. Tüm Hakları Saklıdır.",
+                Text = Lang.T("Copyright © 2026 Serkan ŞENTÜRK. All Rights Reserved.", "Telif Hakkı: © 2026 Serkan ŞENTÜRK. Tüm Hakları Saklıdır."),
                 FontSize = 11,
                 Foreground = new SolidColorBrush(Color.FromRgb(180, 185, 200)),
                 Margin = new Thickness(0, 0, 0, 6)
@@ -160,14 +176,14 @@ namespace Zen
                 Margin = new Thickness(0, 2, 0, 0)
             };
 
-            Hyperlink devLink = new Hyperlink(new Run("🌐 GitHub Geliştirici Sayfası: github.com/836982756578"))
+            Hyperlink devLink = new Hyperlink(new Run(Lang.T("🌐 GitHub Developer Profile: github.com/836982756578", "🌐 GitHub Geliştirici Sayfası: github.com/836982756578")))
             {
                 Foreground = new SolidColorBrush(Color.FromRgb(95, 185, 255)),
                 Cursor = System.Windows.Input.Cursors.Hand
             };
             devLink.Click += (s, e) => OpenUrl(DeveloperGitHubUrl);
 
-            Hyperlink repoLink = new Hyperlink(new Run("⭐ GitHub Proje Deposu: github.com/836982756578/Zen"))
+            Hyperlink repoLink = new Hyperlink(new Run(Lang.T("⭐ GitHub Repository: github.com/836982756578/Zen-Fence", "⭐ GitHub Proje Deposu: github.com/836982756578/Zen-Fence")))
             {
                 Foreground = new SolidColorBrush(Color.FromRgb(95, 185, 255)),
                 Cursor = System.Windows.Input.Cursors.Hand
@@ -187,7 +203,9 @@ namespace Zen
             // Description
             TextBlock descBlock = new TextBlock
             {
-                Text = "Bu uygulama Serkan ŞENTÜRK tarafından masaüstü simgelerini düzenlemek, canlı klasör portalları oluşturmak ve kenarlara katlanabilir alanlar sağlamak için bağımsız olarak geliştirilmiştir.",
+                Text = Lang.T(
+                    "Independently developed by Serkan ŞENTÜRK to organize desktop icons into sleek acrylic fences, live folder portals, and edge-rolling workspaces.",
+                    "Bu uygulama Serkan ŞENTÜRK tarafından masaüstü simgelerini düzenlemek, canlı klasör portalları oluşturmak ve kenarlara katlanabilir alanlar sağlamak için bağımsız olarak geliştirilmiştir."),
                 FontSize = 11.5,
                 Foreground = new SolidColorBrush(Color.FromRgb(200, 205, 215)),
                 TextWrapping = TextWrapping.Wrap,
@@ -197,17 +215,29 @@ namespace Zen
             stack.Children.Add(descBlock);
 
             // Features list
-            string[] features = new string[]
-            {
-                "• 100% Bağımsız ve Taşınabilir (Zero-Install Portable)",
-                "• Akıllı Kenar Katlanması (Zen Roll-up)",
-                "• Canlı Klasör Portalı (Folder Portal)",
-                "• Gerçek Akrilik Buzlu Cam Efekti",
-                "• Masaüstüne Çift Tıklamayla Simgeleri Gizleme",
-                "• Sekmeli Gruplar & Hızlı Arama (Ctrl+F)",
-                "• Otomatik Yeni Sürüm Bildirimi (Update Checker)",
-                "• Ultra Düşük Bellek Tüketimi (~5 MB)"
-            };
+            string[] features = Lang.IsEnglish
+                ? new string[]
+                {
+                    "• 100% Standalone & Portable (Zero-Install)",
+                    "• Smart Edge Auto-Rollup (Zen Roll-up)",
+                    "• Live Folder Portals with FileSystemWatcher",
+                    "• Real Windows Acrylic Frosted Glass Blur",
+                    "• Double-Click Desktop to Quick-Hide Icons",
+                    "• Tabbed Fence Groups & Instant Search (Ctrl+F)",
+                    "• Built-in English & Turkish (EN / TR) Language Support",
+                    "• Ultra-Low Memory Footprint (~5 MB RAM)"
+                }
+                : new string[]
+                {
+                    "• %100 Bağımsız ve Taşınabilir (Kurulum Gerektirmez)",
+                    "• Akıllı Kenar Katlanması (Zen Roll-up)",
+                    "• Canlı Klasör Portalı (Folder Portal)",
+                    "• Gerçek Akrilik Buzlu Cam Efekti",
+                    "• Masaüstüne Çift Tıklamayla Simgeleri Gizleme",
+                    "• Sekmeli Gruplar & Hızlı Arama (Ctrl+F)",
+                    "• Dahili İngilizce & Türkçe (EN / TR) Dil Desteği",
+                    "• Ultra Düşük Bellek Tüketimi (~5 MB)"
+                };
 
             StackPanel featuresList = new StackPanel { Margin = new Thickness(4, 0, 0, 14) };
             foreach (string f in features)
@@ -230,15 +260,15 @@ namespace Zen
             buttonGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(10) });
             buttonGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(85) });
 
-            Button btnDev = CreateModernButton("🌐 Geliştirici", Color.FromRgb(36, 42, 58), Color.FromRgb(95, 185, 255));
+            Button btnDev = CreateModernButton(Lang.T("🌐 Developer", "🌐 Geliştirici"), Color.FromRgb(36, 42, 58), Color.FromRgb(95, 185, 255));
             btnDev.Click += (s, e) => OpenUrl(DeveloperGitHubUrl);
             Grid.SetColumn(btnDev, 0);
 
-            Button btnRepo = CreateModernButton("⭐ GitHub Proje", Color.FromRgb(36, 42, 58), Color.FromRgb(95, 185, 255));
+            Button btnRepo = CreateModernButton(Lang.T("⭐ GitHub Repo", "⭐ GitHub Proje"), Color.FromRgb(36, 42, 58), Color.FromRgb(95, 185, 255));
             btnRepo.Click += (s, e) => OpenUrl(ProjectGitHubUrl);
             Grid.SetColumn(btnRepo, 2);
 
-            Button btnClose = CreateModernButton("Kapat", Color.FromRgb(55, 60, 75), Colors.White);
+            Button btnClose = CreateModernButton(Lang.T("Close", "Kapat"), Color.FromRgb(55, 60, 75), Colors.White);
             btnClose.Click += (s, e) => Close();
             Grid.SetColumn(btnClose, 4);
 

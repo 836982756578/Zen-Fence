@@ -103,14 +103,14 @@ namespace Zen
                 HorizontalAlignment = HorizontalAlignment.Right
             };
 
-            Button cancelBtn = CreateButton("İptal", "#353540", () =>
+            Button cancelBtn = CreateButton(Lang.T("Cancel", "İptal"), "#353540", () =>
             {
                 DialogResult = false;
                 Close();
             });
             cancelBtn.Margin = new Thickness(0, 0, 10, 0);
 
-            Button okBtn = CreateButton("Tamam", "#0078D7", () =>
+            Button okBtn = CreateButton(Lang.T("OK", "Tamam"), "#0078D7", () =>
             {
                 Confirm();
             });

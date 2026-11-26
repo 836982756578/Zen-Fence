@@ -1844,21 +1844,21 @@ namespace Zen
             };
 
             ContextMenu itemMenu = new ContextMenu();
-            MenuItem runMenu = new MenuItem { Header = "🚀 Çalıştır / Aç" };
+            MenuItem runMenu = new MenuItem { Header = Lang.T("🚀 Open / Run", "🚀 Çalıştır / Aç") };
             runMenu.Click += (s, e) => LaunchItem(item);
             itemMenu.Items.Add(runMenu);
 
-            MenuItem openLocMenu = new MenuItem { Header = "📂 Dosya Konumunu Aç" };
+            MenuItem openLocMenu = new MenuItem { Header = Lang.T("📂 Open File Location", "📂 Dosya Konumunu Aç") };
             openLocMenu.Click += (s, e) => OpenItemLocation(item);
             itemMenu.Items.Add(openLocMenu);
 
-            MenuItem renameItemMenu = new MenuItem { Header = "✏️ Yeniden Adlandır" };
+            MenuItem renameItemMenu = new MenuItem { Header = Lang.T("✏️ Rename", "✏️ Yeniden Adlandır") };
             renameItemMenu.Click += (s, e) => RenameItem(item);
             itemMenu.Items.Add(renameItemMenu);
 
             itemMenu.Items.Add(new Separator());
 
-            MenuItem deleteItemMenu = new MenuItem { Header = "🗑️ Zen Grubundan Kaldır" };
+            MenuItem deleteItemMenu = new MenuItem { Header = Lang.T("🗑️ Remove from Zen Fence", "🗑️ Zen Grubundan Kaldır") };
             deleteItemMenu.Click += (s, e) =>
             {
                 Data.Items.Remove(item);
@@ -1889,7 +1889,7 @@ namespace Zen
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Dosya açılamadı:\n" + ex.Message, "Zen - Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Could not open file:\n", "Dosya açılamadı:\n") + ex.Message, Lang.T("Zen Fence - Error", "Zen - Hata"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -1909,13 +1909,13 @@ namespace Zen
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Konum açılamadı:\n" + ex.Message, "Zen - Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Could not open location:\n", "Konum açılamadı:\n") + ex.Message, Lang.T("Zen Fence - Error", "Zen - Hata"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
         private void RenameItem(ZenItem item)
         {
-            string newName = InputDialog.Show(this, "Öğeyi Yeniden Adlandır", "Öğe için yeni bir isim girin:", item.Name);
+            string newName = InputDialog.Show(this, Lang.T("Rename Item", "Öğeyi Yeniden Adlandır"), Lang.T("Enter a new name for this item:", "Öğe için yeni bir isim girin:"), item.Name);
             if (!string.IsNullOrEmpty(newName))
             {
                 item.Name = newName;
@@ -2170,51 +2170,57 @@ namespace Zen
             ContextMenu menu = new ContextMenu();
 
             // 1. Search / Filter
-            MenuItem searchItem = new MenuItem { Header = "🔍 Grup İçi Ara / Filtrele (Ctrl+F)" };
+            MenuItem searchItem = new MenuItem { Header = Lang.T("🔍 Search / Filter in Fence (Ctrl+F)", "🔍 Grup İçi Ara / Filtrele (Ctrl+F)") };
             searchItem.Click += (s, e) => ToggleSearch();
             menu.Items.Add(searchItem);
 
             // 2. View Mode
-            MenuItem viewMenu = new MenuItem { Header = "👁️ Görünüm Modu" };
-            MenuItem viewLarge = new MenuItem { Header = "🖼️ Büyük Simgeler (48x48)", IsCheckable = true, IsChecked = string.IsNullOrEmpty(Data.ViewMode) || Data.ViewMode == "Large" };
+            MenuItem viewMenu = new MenuItem { Header = Lang.T("👁️ View Mode", "👁️ Görünüm Modu") };
+            MenuItem viewLarge = new MenuItem { Header = Lang.T("🖼️ Large Icons (48x48)", "🖼️ Büyük Simgeler (48x48)"), IsCheckable = true, IsChecked = string.IsNullOrEmpty(Data.ViewMode) || Data.ViewMode == "Large" };
             viewLarge.Click += (s, e) => { Data.ViewMode = "Large"; RefreshItems(); NotifyConfigChanged(); };
             viewMenu.Items.Add(viewLarge);
 
-            MenuItem viewMedium = new MenuItem { Header = "📦 Kompakt Simgeler (32x32)", IsCheckable = true, IsChecked = Data.ViewMode == "Medium" };
+            MenuItem viewMedium = new MenuItem { Header = Lang.T("📦 Compact Icons (32x32)", "📦 Kompakt Simgeler (32x32)"), IsCheckable = true, IsChecked = Data.ViewMode == "Medium" };
             viewMedium.Click += (s, e) => { Data.ViewMode = "Medium"; RefreshItems(); NotifyConfigChanged(); };
             viewMenu.Items.Add(viewMedium);
 
-            MenuItem viewList = new MenuItem { Header = "📋 Liste / Ayrıntı Görünümü", IsCheckable = true, IsChecked = Data.ViewMode == "List" };
+            MenuItem viewList = new MenuItem { Header = Lang.T("📋 List / Details View", "📋 Liste / Ayrıntı Görünümü"), IsCheckable = true, IsChecked = Data.ViewMode == "List" };
             viewList.Click += (s, e) => { Data.ViewMode = "List"; RefreshItems(); NotifyConfigChanged(); };
             viewMenu.Items.Add(viewList);
             menu.Items.Add(viewMenu);
 
             // 3. Sort By
-            MenuItem sortMenu = new MenuItem { Header = "🔤 Sırala" };
-            MenuItem sortNameAsc = new MenuItem { Header = "A ➔ Z İsme Göre" };
+            MenuItem sortMenu = new MenuItem { Header = Lang.T("🔤 Sort By", "🔤 Sırala") };
+            MenuItem sortNameAsc = new MenuItem { Header = Lang.T("A ➔ Z by Name", "A ➔ Z İsme Göre") };
             sortNameAsc.Click += (s, e) => SortItems("NameAsc");
             sortMenu.Items.Add(sortNameAsc);
 
-            MenuItem sortNameDesc = new MenuItem { Header = "Z ➔ A İsme Göre" };
+            MenuItem sortNameDesc = new MenuItem { Header = Lang.T("Z ➔ A by Name", "Z ➔ A İsme Göre") };
             sortNameDesc.Click += (s, e) => SortItems("NameDesc");
             sortMenu.Items.Add(sortNameDesc);
 
-            MenuItem sortDateDesc = new MenuItem { Header = "📅 Değiştirilme Tarihine Göre" };
+            MenuItem sortDateDesc = new MenuItem { Header = Lang.T("📅 By Date Modified", "📅 Değiştirilme Tarihine Göre") };
             sortDateDesc.Click += (s, e) => SortItems("DateDesc");
             sortMenu.Items.Add(sortDateDesc);
 
-            MenuItem sortType = new MenuItem { Header = "🏷️ Dosya / Program Türüne Göre" };
+            MenuItem sortType = new MenuItem { Header = Lang.T("🏷️ By File / App Type", "🏷️ Dosya / Program Türüne Göre") };
             sortType.Click += (s, e) => SortItems("Type");
             sortMenu.Items.Add(sortType);
             menu.Items.Add(sortMenu);
 
             // 4. Custom Emoji / Header Icon
-            MenuItem emojiMenu = new MenuItem { Header = "🎨 Başlık İkonu / Emoji Seç..." };
-            string[] popularEmojis = new string[] {
-                "🎮 Oyunlar", "📁 Klasörler", "🚀 Programlar", "💼 İş & Belgeler",
-                "🎵 Müzik & Medya", "🎬 Videolar", "📸 Görseller", "⭐ Favoriler",
-                "🛠️ Araçlar", "🌐 İnternet", "💻 Bilgisayarım", "📥 İndirilenler"
-            };
+            MenuItem emojiMenu = new MenuItem { Header = Lang.T("🎨 Header Icon / Emoji...", "🎨 Başlık İkonu / Emoji Seç...") };
+            string[] popularEmojis = Lang.IsEnglish
+                ? new string[] {
+                    "🎮 Games", "📁 Folders", "🚀 Apps", "💼 Work & Docs",
+                    "🎵 Music & Media", "🎬 Videos", "📸 Images", "⭐ Favorites",
+                    "🛠️ Tools", "🌐 Internet", "💻 This PC", "📥 Downloads"
+                }
+                : new string[] {
+                    "🎮 Oyunlar", "📁 Klasörler", "🚀 Programlar", "💼 İş & Belgeler",
+                    "🎵 Müzik & Medya", "🎬 Videolar", "📸 Görseller", "⭐ Favoriler",
+                    "🛠️ Araçlar", "🌐 İnternet", "💻 Bilgisayarım", "📥 İndirilenler"
+                };
             foreach (string emItem in popularEmojis)
             {
                 string em = emItem.Split(' ')[0];
@@ -2227,10 +2233,10 @@ namespace Zen
                 };
                 emojiMenu.Items.Add(mi);
             }
-            MenuItem customEm = new MenuItem { Header = "✏️ Özel Emoji Gir..." };
+            MenuItem customEm = new MenuItem { Header = Lang.T("✏️ Custom Emoji...", "✏️ Özel Emoji Gir...") };
             customEm.Click += (s, e) =>
             {
-                string res = InputDialog.Show(this, "Özel Emoji", "Başlık için bir emoji veya simge girin:", Data.CustomEmoji ?? "");
+                string res = InputDialog.Show(this, Lang.T("Custom Emoji", "Özel Emoji"), Lang.T("Enter an emoji or symbol for the title:", "Başlık için bir emoji veya simge girin:"), Data.CustomEmoji ?? "");
                 if (res != null)
                 {
                     Data.CustomEmoji = res.Trim();
@@ -2240,7 +2246,7 @@ namespace Zen
             };
             emojiMenu.Items.Add(customEm);
 
-            MenuItem defaultEm = new MenuItem { Header = "❌ Varsayılan Klasör İkonu" };
+            MenuItem defaultEm = new MenuItem { Header = Lang.T("❌ Default Folder Icon", "❌ Varsayılan Klasör İkonu") };
             defaultEm.Click += (s, e) =>
             {
                 Data.CustomEmoji = "";
@@ -2251,20 +2257,20 @@ namespace Zen
             menu.Items.Add(emojiMenu);
 
             // 5. Tabs
-            MenuItem tabsMenu = new MenuItem { Header = "📑 Sekmeler (Tabs)" };
-            MenuItem addTabItem = new MenuItem { Header = "➕ Bu Gruba Yeni Sekme Ekle..." };
+            MenuItem tabsMenu = new MenuItem { Header = Lang.T("📑 Tabs", "📑 Sekmeler (Tabs)") };
+            MenuItem addTabItem = new MenuItem { Header = Lang.T("➕ Add New Tab to Fence...", "➕ Bu Gruba Yeni Sekme Ekle...") };
             addTabItem.Click += (s, e) => AddNewTabPrompt();
             tabsMenu.Items.Add(addTabItem);
 
             if (Data.Tabs != null && Data.Tabs.Count > 1)
             {
-                MenuItem renameTabItem = new MenuItem { Header = "✏️ Aktif Sekmeyi Yeniden Adlandır" };
+                MenuItem renameTabItem = new MenuItem { Header = Lang.T("✏️ Rename Active Tab", "✏️ Aktif Sekmeyi Yeniden Adlandır") };
                 renameTabItem.Click += (s, e) =>
                 {
                     int idx = Data.ActiveTabIndex;
                     if (idx >= 0 && idx < Data.Tabs.Count)
                     {
-                        string newTitle = InputDialog.Show(this, "Sekmeyi Yeniden Adlandır", "Sekme için yeni başlık girin:", Data.Tabs[idx].Title);
+                        string newTitle = InputDialog.Show(this, Lang.T("Rename Tab", "Sekmeyi Yeniden Adlandır"), Lang.T("Enter a new title for this tab:", "Sekme için yeni başlık girin:"), Data.Tabs[idx].Title);
                         if (!string.IsNullOrEmpty(newTitle))
                         {
                             Data.Tabs[idx].Title = newTitle;
@@ -2276,7 +2282,7 @@ namespace Zen
                 };
                 tabsMenu.Items.Add(renameTabItem);
 
-                MenuItem deleteTabItem = new MenuItem { Header = "❌ Aktif Sekmeyi Sil" };
+                MenuItem deleteTabItem = new MenuItem { Header = Lang.T("❌ Delete Active Tab", "❌ Aktif Sekmeyi Sil") };
                 deleteTabItem.Click += (s, e) =>
                 {
                     int idx = Data.ActiveTabIndex;
@@ -2294,28 +2300,28 @@ namespace Zen
             menu.Items.Add(new Separator());
 
             // Folder & File management
-            MenuItem selectFolder = new MenuItem { Header = "📂 Klasör Seç (İçindekileri Göster)..." };
+            MenuItem selectFolder = new MenuItem { Header = Lang.T("📂 Link Folder Portal...", "📂 Klasör Seç (İçindekileri Göster)...") };
             selectFolder.Click += (s, e) => ShowSelectFolderDialog();
             menu.Items.Add(selectFolder);
 
-            MenuItem addFile = new MenuItem { Header = "📄 Dosya / Kısayol Ekle..." };
+            MenuItem addFile = new MenuItem { Header = Lang.T("📄 Add File / Shortcut...", "📄 Dosya / Kısayol Ekle...") };
             addFile.Click += (s, e) => ShowAddFileDialog();
             menu.Items.Add(addFile);
 
             if (Data.IsFolderPortal && !string.IsNullOrEmpty(Data.FolderPortalPath))
             {
-                MenuItem refreshPortal = new MenuItem { Header = "🔄 Klasörü Yenile" };
+                MenuItem refreshPortal = new MenuItem { Header = Lang.T("🔄 Refresh Folder", "🔄 Klasörü Yenile") };
                 refreshPortal.Click += (s, e) => ReloadPortal();
                 menu.Items.Add(refreshPortal);
 
-                MenuItem openFolder = new MenuItem { Header = "📁 Klasörü Gezginde Aç" };
+                MenuItem openFolder = new MenuItem { Header = Lang.T("📁 Open Folder in Explorer", "📁 Klasörü Gezginde Aç") };
                 openFolder.Click += (s, e) =>
                 {
                     try { Process.Start("explorer.exe", "\"" + Data.FolderPortalPath + "\""); } catch { }
                 };
                 menu.Items.Add(openFolder);
 
-                MenuItem detachPortal = new MenuItem { Header = "❌ Klasör Bağlantısını Kes" };
+                MenuItem detachPortal = new MenuItem { Header = Lang.T("❌ Unlink Folder Portal", "❌ Klasör Bağlantısını Kes") };
                 detachPortal.Click += (s, e) =>
                 {
                     Data.IsFolderPortal = false;
@@ -2328,17 +2334,17 @@ namespace Zen
 
             menu.Items.Add(new Separator());
 
-            MenuItem addGroup = new MenuItem { Header = "➕ Yeni Zen Grubu Ekle" };
+            MenuItem addGroup = new MenuItem { Header = Lang.T("➕ Add New Zen Fence", "➕ Yeni Zen Grubu Ekle") };
             addGroup.Click += (s, e) =>
             {
                 if (OnAddNewGroupRequested != null) OnAddNewGroupRequested();
             };
             menu.Items.Add(addGroup);
 
-            MenuItem renameGroup = new MenuItem { Header = "✏️ Zen Grubunu Yeniden Adlandır" };
+            MenuItem renameGroup = new MenuItem { Header = Lang.T("✏️ Rename Zen Fence", "✏️ Zen Grubunu Yeniden Adlandır") };
             renameGroup.Click += (s, e) =>
             {
-                string newTitle = InputDialog.Show(this, "Zen Grubunu Yeniden Adlandır", "Zen grubu için yeni bir başlık girin:", CleanTitle(Data.Title));
+                string newTitle = InputDialog.Show(this, Lang.T("Rename Zen Fence", "Zen Grubunu Yeniden Adlandır"), Lang.T("Enter a new title for this fence:", "Zen grubu için yeni bir başlık girin:"), CleanTitle(Data.Title));
                 if (!string.IsNullOrEmpty(newTitle))
                 {
                     Data.Title = newTitle;
@@ -2348,7 +2354,7 @@ namespace Zen
             };
             menu.Items.Add(renameGroup);
 
-            MenuItem colorSettings = new MenuItem { Header = "🎨 Renk ve Saydamlık Ayarları" };
+            MenuItem colorSettings = new MenuItem { Header = Lang.T("🎨 Color & Opacity Settings", "🎨 Renk ve Saydamlık Ayarları") };
             colorSettings.Click += (s, e) =>
             {
                 ColorDialog dlg = new ColorDialog(Data.BackgroundColor, Data.Opacity);
@@ -2365,7 +2371,7 @@ namespace Zen
 
             MenuItem acrylicItem = new MenuItem
             {
-                Header = "🧊 Akrilik Buzlu Cam Efekti",
+                Header = Lang.T("🧊 Acrylic Frosted Glass Blur", "🧊 Akrilik Buzlu Cam Efekti"),
                 IsCheckable = true,
                 IsChecked = Data.AcrylicEnabled
             };
@@ -2379,7 +2385,7 @@ namespace Zen
 
             MenuItem autoHideItem = new MenuItem
             {
-                Header = "⚡ Kenara Yaslanınca Otomatik Aç/Kapan",
+                Header = Lang.T("⚡ Auto Roll-Up on Screen Edge", "⚡ Kenara Yaslanınca Otomatik Aç/Kapan"),
                 IsCheckable = true,
                 IsChecked = Data.AutoHideOnEdge
             };
@@ -2392,10 +2398,10 @@ namespace Zen
 
             MenuItem singleClickItem = new MenuItem
             {
-                Header = "🖱️ Tek Tıklamayla Aç",
+                Header = Lang.T("🖱️ Single-Click to Open", "🖱️ Tek Tıklamayla Aç"),
                 IsCheckable = true,
                 IsChecked = SingleClickToOpen,
-                ToolTip = "İşaretlenirse dosyalar tek tıklamayla, işaret kaldırılırsa çift tıklamayla açılır."
+                ToolTip = Lang.T("When checked, items open with a single click; otherwise double-click.", "İşaretlenirse dosyalar tek tıklamayla, işaret kaldırılırsa çift tıklamayla açılır.")
             };
             singleClickItem.Click += (s, e) =>
             {
@@ -2407,11 +2413,11 @@ namespace Zen
             };
             menu.Items.Add(singleClickItem);
 
-            MenuItem toggleCollapse = new MenuItem { Header = Data.IsCollapsed ? "🔽 Zen Grubunu Genişlet" : "🔼 Zen Grubunu Katla (Roll-up)" };
+            MenuItem toggleCollapse = new MenuItem { Header = Data.IsCollapsed ? Lang.T("🔽 Expand Zen Fence", "🔽 Zen Grubunu Genişlet") : Lang.T("🔼 Roll-Up Zen Fence", "🔼 Zen Grubunu Katla (Roll-up)") };
             toggleCollapse.Click += (s, e) => ToggleCollapse();
             menu.Items.Add(toggleCollapse);
 
-            MenuItem stayOnTop = new MenuItem { Header = "📌 Her Zaman Üstte Tut", IsCheckable = true, IsChecked = Data.StayOnTop };
+            MenuItem stayOnTop = new MenuItem { Header = Lang.T("📌 Always on Top", "📌 Her Zaman Üstte Tut"), IsCheckable = true, IsChecked = Data.StayOnTop };
             stayOnTop.Click += (s, e) =>
             {
                 Data.StayOnTop = stayOnTop.IsChecked;
@@ -2421,7 +2427,7 @@ namespace Zen
             };
             menu.Items.Add(stayOnTop);
 
-            MenuItem lockPos = new MenuItem { Header = "🔒 Konumu ve Boyutu Kilitle", IsCheckable = true, IsChecked = Data.IsLocked };
+            MenuItem lockPos = new MenuItem { Header = Lang.T("🔒 Lock Position & Size", "🔒 Konumu ve Boyutu Kilitle"), IsCheckable = true, IsChecked = Data.IsLocked };
             lockPos.Click += (s, e) =>
             {
                 Data.IsLocked = lockPos.IsChecked;
@@ -2431,30 +2437,27 @@ namespace Zen
 
             menu.Items.Add(new Separator());
 
-            MenuItem aboutZen = new MenuItem { Header = "ℹ️ Zen Fence Hakkında (Serkan ŞENTÜRK)" };
+            MenuItem langSwitchItem = new MenuItem { Header = Lang.T("🌐 Language: Switch to Türkçe (TR)", "🌐 Dil: Switch to English (EN)") };
+            langSwitchItem.Click += (s, e) => Lang.Toggle();
+            menu.Items.Add(langSwitchItem);
+
+            MenuItem aboutZen = new MenuItem { Header = Lang.T("ℹ️ About Zen Fence (Serkan ŞENTÜRK)", "ℹ️ Zen Fence Hakkında (Serkan ŞENTÜRK)") };
             aboutZen.Click += (s, e) =>
             {
-                MessageBox.Show(
-                    "Zen Fence - Masaüstü Düzenleyici v1.0\n\n" +
-                    "🌟 Geliştirici: Serkan ŞENTÜRK\n" +
-                    "Telif Hakkı: © 2026 Serkan ŞENTÜRK. Tüm Hakları Saklıdır.\n\n" +
-                    "Bu uygulama Serkan ŞENTÜRK tarafından bağımsız olarak geliştirilmiştir.\n\n" +
-                    "• 100% Bağımsız ve Taşınabilir (Zero-Install Portable)\n" +
-                    "• Akıllı Kenar Katlanması (Zen Roll-up)\n" +
-                    "• Canlı Klasör Portalı (Folder Portal)\n" +
-                    "• Gerçek Akrilik Buzlu Cam Efekti\n" +
-                    "• Sekmeli Gruplar & Hızlı Arama\n" +
-                    "• Ultra Düşük Bellek Tüketimi (~5 MB)",
-                    "Zen Fence - Masaüstü Düzenleyici",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
+                AboutDialog dlg = new AboutDialog();
+                dlg.Owner = this;
+                dlg.ShowDialog();
             };
             menu.Items.Add(aboutZen);
 
-            MenuItem deleteGroup = new MenuItem { Header = "🗑️ Bu Zen Grubunu Sil" };
+            MenuItem deleteGroup = new MenuItem { Header = Lang.T("🗑️ Delete This Zen Fence", "🗑️ Bu Zen Grubunu Sil") };
             deleteGroup.Click += (s, e) =>
             {
-                MessageBoxResult res = MessageBox.Show("'" + Data.Title + "' adlı Zen grubunu silmek istediğinizden emin misiniz?", "Zen Grubunu Sil", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                MessageBoxResult res = MessageBox.Show(
+                    Lang.T("Are you sure you want to delete the Zen fence '" + Data.Title + "'?", "'" + Data.Title + "' adlı Zen grubunu silmek istediğinizden emin misiniz?"),
+                    Lang.T("Delete Zen Fence", "Zen Grubunu Sil"),
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
                 if (res == MessageBoxResult.Yes)
                 {
                     if (OnDeleteRequested != null) OnDeleteRequested(this);

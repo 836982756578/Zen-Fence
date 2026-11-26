@@ -53,8 +53,10 @@ namespace Zen
                 if (!createdNew)
                 {
                     System.Windows.MessageBox.Show(
-                        "Zen Fence - Masaüstü Düzenleyici zaten arka planda çalışıyor!\nEkranın sağ altındaki bildirim alanından (saat yanı ☯️ simgesi) kontrol edebilirsiniz.\n\nGeliştirici: Serkan ŞENTÜRK",
-                        "Zen Fence - Masaüstü Düzenleyici",
+                        Lang.T(
+                            "Zen Fence - Desktop Organizer is already running in the background!\nYou can control it from the system tray icon (☯️ near the clock).\n\nDeveloper: Serkan ŞENTÜRK",
+                            "Zen Fence - Masaüstü Düzenleyici zaten arka planda çalışıyor!\nEkranın sağ altındaki bildirim alanından (saat yanı ☯️ simgesi) kontrol edebilirsiniz.\n\nGeliştirici: Serkan ŞENTÜRK"),
+                        Lang.T("Zen Fence - Desktop Organizer", "Zen Fence - Masaüstü Düzenleyici"),
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
                     return;
@@ -114,52 +116,88 @@ namespace Zen
         private void SetupTrayIcon()
         {
             _trayIcon = new NotifyIcon();
-            _trayIcon.Text = "Zen Fence - Masaüstü Düzenleyici | Serkan ŞENTÜRK";
             _trayIcon.Icon = GenerateAppIcon();
             _trayIcon.Visible = true;
+
+            RebuildTrayMenu();
+
+            Lang.LanguageChanged += () =>
+            {
+                Dispatcher.BeginInvoke(new Action(() => RebuildTrayMenu()));
+            };
+
+            _trayIcon.DoubleClick += (s, e) =>
+            {
+                ToggleAllGroups();
+            };
+        }
+
+        private void RebuildTrayMenu()
+        {
+            if (_trayIcon == null) return;
+
+            _trayIcon.Text = Lang.T(
+                "Zen Fence - Desktop Organizer | Serkan ŞENTÜRK",
+                "Zen Fence - Masaüstü Düzenleyici | Serkan ŞENTÜRK");
 
             ContextMenuStrip contextMenu = new ContextMenuStrip();
 
             // Header title
-            ToolStripMenuItem titleItem = new ToolStripMenuItem("☯️ Zen Fence - Masaüstü Düzenleyici");
+            ToolStripMenuItem titleItem = new ToolStripMenuItem(Lang.T("☯️ Zen Fence - Desktop Organizer", "☯️ Zen Fence - Masaüstü Düzenleyici"));
             titleItem.Font = new Font(titleItem.Font, System.Drawing.FontStyle.Bold);
             titleItem.Enabled = false;
             contextMenu.Items.Add(titleItem);
 
-            ToolStripMenuItem authorItem = new ToolStripMenuItem("👤 Geliştirici: Serkan ŞENTÜRK");
+            ToolStripMenuItem authorItem = new ToolStripMenuItem(Lang.T("👤 Developer: Serkan ŞENTÜRK", "👤 Geliştirici: Serkan ŞENTÜRK"));
             authorItem.Font = new Font(authorItem.Font.FontFamily, 8.5f, System.Drawing.FontStyle.Italic);
             authorItem.Enabled = false;
             contextMenu.Items.Add(authorItem);
 
             contextMenu.Items.Add(new ToolStripSeparator());
 
+            // Language switcher (EN / TR)
+            ToolStripMenuItem langMenu = new ToolStripMenuItem(Lang.T("🌐 Language: English (EN / TR)", "🌐 Dil: Türkçe (EN / TR)"));
+            ToolStripMenuItem langEn = new ToolStripMenuItem("🇬🇧 English (EN)");
+            langEn.Checked = Lang.IsEnglish;
+            langEn.Click += (s, e) => Lang.SetLanguage("en");
+            ToolStripMenuItem langTr = new ToolStripMenuItem("🇹🇷 Türkçe (TR)");
+            langTr.Checked = !Lang.IsEnglish;
+            langTr.Click += (s, e) => Lang.SetLanguage("tr");
+            langMenu.DropDownItems.Add(langEn);
+            langMenu.DropDownItems.Add(langTr);
+            contextMenu.Items.Add(langMenu);
+
+            contextMenu.Items.Add(new ToolStripSeparator());
+
             // Add new Zen group
-            ToolStripMenuItem addGroupItem = new ToolStripMenuItem("➕ Yeni Zen Grubu Ekle");
+            ToolStripMenuItem addGroupItem = new ToolStripMenuItem(Lang.T("➕ Add New Zen Fence", "➕ Yeni Zen Grubu Ekle"));
             addGroupItem.Click += (s, e) => AddNewGroup();
             contextMenu.Items.Add(addGroupItem);
 
             // Toggle visibility
-            ToolStripMenuItem toggleVisibilityItem = new ToolStripMenuItem("👁️ Tüm Zen Gruplarını Gizle / Göster");
+            ToolStripMenuItem toggleVisibilityItem = new ToolStripMenuItem(Lang.T("👁️ Hide / Show All Zen Fences", "👁️ Tüm Zen Gruplarını Gizle / Göster"));
             toggleVisibilityItem.Click += (s, e) => ToggleAllGroups();
             contextMenu.Items.Add(toggleVisibilityItem);
 
             // Toggle desktop icons visibility
-            ToolStripMenuItem toggleDesktopIconsItem = new ToolStripMenuItem("🖥️ Masaüstü Simgelerini Gizle / Göster");
+            ToolStripMenuItem toggleDesktopIconsItem = new ToolStripMenuItem(Lang.T("🖥️ Hide / Show Desktop Icons", "🖥️ Masaüstü Simgelerini Gizle / Göster"));
             toggleDesktopIconsItem.Click += (s, e) => NativeMethods.ToggleDesktopIcons();
             contextMenu.Items.Add(toggleDesktopIconsItem);
 
             // Refresh Zen groups
-            ToolStripMenuItem refreshItem = new ToolStripMenuItem("🔄 Zen Gruplarını Yenile");
+            ToolStripMenuItem refreshItem = new ToolStripMenuItem(Lang.T("🔄 Refresh Zen Fences", "🔄 Zen Gruplarını Yenile"));
             refreshItem.Click += (s, e) => RefreshAllGroups();
             contextMenu.Items.Add(refreshItem);
 
             contextMenu.Items.Add(new ToolStripSeparator());
 
             // Desktop Double-Click Toggle
-            ToolStripMenuItem doubleClickItem = new ToolStripMenuItem("🖱️ Masaüstüne Çift Tıklayınca Masaüstü Simgelerini Gizle/Göster");
+            ToolStripMenuItem doubleClickItem = new ToolStripMenuItem(Lang.T("🖱️ Double-Click Desktop to Quick-Hide Icons", "🖱️ Masaüstüne Çift Tıklayınca Masaüstü Simgelerini Gizle/Göster"));
             doubleClickItem.CheckOnClick = true;
             doubleClickItem.Checked = _config.DesktopDoubleClickToggle;
-            doubleClickItem.ToolTipText = "Masaüstünde boş bir alana (duvar kağıdına) çift tıklandığında masaüstü simgelerini anında gizler veya gösterir.";
+            doubleClickItem.ToolTipText = Lang.T(
+                "Double-clicking empty desktop wallpaper instantly hides or restores desktop icons.",
+                "Masaüstünde boş bir alana (duvar kağıdına) çift tıklandığında masaüstü simgelerini anında gizler veya gösterir.");
             doubleClickItem.Click += (s, e) =>
             {
                 _config.DesktopDoubleClickToggle = doubleClickItem.Checked;
@@ -169,10 +207,10 @@ namespace Zen
             contextMenu.Items.Add(doubleClickItem);
 
             // Desktop Double-Click Action Submenu
-            ToolStripMenuItem doubleClickActionMenu = new ToolStripMenuItem("⚙️ Çift Tıklama Eylemi");
-            ToolStripMenuItem actIcons = new ToolStripMenuItem("Masaüstü Simgelerini Gizle / Göster (Varsayılan)");
-            ToolStripMenuItem actZen = new ToolStripMenuItem("Tüm Zen Gruplarını Gizle / Göster");
-            ToolStripMenuItem actBoth = new ToolStripMenuItem("Hem Masaüstü Simgelerini Hem Zen Gruplarını Gizle / Göster");
+            ToolStripMenuItem doubleClickActionMenu = new ToolStripMenuItem(Lang.T("⚙️ Double-Click Action", "⚙️ Çift Tıklama Eylemi"));
+            ToolStripMenuItem actIcons = new ToolStripMenuItem(Lang.T("Hide / Show Desktop Icons (Default)", "Masaüstü Simgelerini Gizle / Göster (Varsayılan)"));
+            ToolStripMenuItem actZen = new ToolStripMenuItem(Lang.T("Hide / Show All Zen Fences", "Tüm Zen Gruplarını Gizle / Göster"));
+            ToolStripMenuItem actBoth = new ToolStripMenuItem(Lang.T("Hide / Show Both Icons and Zen Fences", "Hem Masaüstü Simgelerini Hem Zen Gruplarını Gizle / Göster"));
 
             Action updateActionChecks = () =>
             {
@@ -208,10 +246,12 @@ namespace Zen
             contextMenu.Items.Add(doubleClickActionMenu);
 
             // Auto-Organize Toggle
-            ToolStripMenuItem autoOrganizeItem = new ToolStripMenuItem("⚡ Masaüstünü Otomatik Sınıflandır (Auto-Organize)");
+            ToolStripMenuItem autoOrganizeItem = new ToolStripMenuItem(Lang.T("⚡ Auto-Organize Desktop Files", "⚡ Masaüstünü Otomatik Sınıflandır (Auto-Organize)"));
             autoOrganizeItem.CheckOnClick = true;
             autoOrganizeItem.Checked = _config.AutoOrganizeEnabled;
-            autoOrganizeItem.ToolTipText = "Masaüstüne gelen yeni görsel, belge ve programları otomatik gruplarına yerleştirir.";
+            autoOrganizeItem.ToolTipText = Lang.T(
+                "Automatically sorts newly added images, documents, and apps on your desktop into Zen fences.",
+                "Masaüstüne gelen yeni görsel, belge ve programları otomatik gruplarına yerleştirir.");
             autoOrganizeItem.Click += (s, e) =>
             {
                 _config.AutoOrganizeEnabled = autoOrganizeItem.Checked;
@@ -221,36 +261,42 @@ namespace Zen
             contextMenu.Items.Add(autoOrganizeItem);
 
             // Backup & Restore Menu
-            ToolStripMenuItem backupMenu = new ToolStripMenuItem("💾 Masaüstü Düzeni Yedekleme");
+            ToolStripMenuItem backupMenu = new ToolStripMenuItem(Lang.T("💾 Layout Snapshots & Backup", "💾 Masaüstü Düzeni Yedekleme"));
 
-            ToolStripMenuItem takeSnapshotItem = new ToolStripMenuItem("💾 Şimdi Düzen Yedeği Al (Snapshot)");
+            ToolStripMenuItem takeSnapshotItem = new ToolStripMenuItem(Lang.T("💾 Save Layout Snapshot Now", "💾 Şimdi Düzen Yedeği Al (Snapshot)"));
             takeSnapshotItem.Click += (s, e) =>
             {
                 string path = ConfigManager.CreateBackup(_config);
                 if (path != null)
                 {
                     System.Windows.MessageBox.Show(
-                        "Masaüstü düzen yedeğiniz başarıyla kaydedildi:\n\n" + Path.GetFileName(path),
-                        "Zen - Düzen Yedeği",
+                        Lang.T("Your desktop layout snapshot was saved:\n\n", "Masaüstü düzen yedeğiniz başarıyla kaydedildi:\n\n") + Path.GetFileName(path),
+                        Lang.T("Zen Fence - Layout Snapshot", "Zen - Düzen Yedeği"),
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
                 }
             };
             backupMenu.DropDownItems.Add(takeSnapshotItem);
 
-            ToolStripMenuItem restoreSnapshotItem = new ToolStripMenuItem("⏮️ Son Yedeği Geri Yükle");
+            ToolStripMenuItem restoreSnapshotItem = new ToolStripMenuItem(Lang.T("⏮️ Restore Latest Snapshot", "⏮️ Son Yedeği Geri Yükle"));
             restoreSnapshotItem.Click += (s, e) =>
             {
                 List<string> backups = ConfigManager.GetBackups();
                 if (backups.Count == 0)
                 {
-                    System.Windows.MessageBox.Show("Henüz kayıtlı bir düzen yedeği bulunamadı.", "Zen - Yedekleme", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    System.Windows.MessageBox.Show(
+                        Lang.T("No saved layout snapshot found yet.", "Henüz kayıtlı bir düzen yedeği bulunamadı."),
+                        Lang.T("Zen Fence - Backup", "Zen - Yedekleme"),
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
                     return;
                 }
 
                 MessageBoxResult res = System.Windows.MessageBox.Show(
-                    "Son yedek (" + Path.GetFileName(backups[0]) + ") geri yüklensin mi?\nMevcut pencereler yenilenecektir.",
-                    "Zen - Düzen Geri Yükle",
+                    Lang.T(
+                        "Restore latest snapshot (" + Path.GetFileName(backups[0]) + ")?\nExisting fence windows will reload.",
+                        "Son yedek (" + Path.GetFileName(backups[0]) + ") geri yüklensin mi?\nMevcut pencereler yenilenecektir."),
+                    Lang.T("Zen Fence - Restore Layout", "Zen - Düzen Geri Yükle"),
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Question);
 
@@ -266,7 +312,7 @@ namespace Zen
             };
             backupMenu.DropDownItems.Add(restoreSnapshotItem);
 
-            ToolStripMenuItem openBackupsFolder = new ToolStripMenuItem("📂 Yedekler Klasörünü Aç");
+            ToolStripMenuItem openBackupsFolder = new ToolStripMenuItem(Lang.T("📂 Open Backups Folder", "📂 Yedekler Klasörünü Aç"));
             openBackupsFolder.Click += (s, e) =>
             {
                 try { Process.Start("explorer.exe", ConfigManager.BackupDirectory); } catch { }
@@ -278,7 +324,7 @@ namespace Zen
             contextMenu.Items.Add(new ToolStripSeparator());
 
             // Startup shortcut toggle
-            ToolStripMenuItem startupItem = new ToolStripMenuItem("🚀 Windows Açılışında Başlat");
+            ToolStripMenuItem startupItem = new ToolStripMenuItem(Lang.T("🚀 Launch on Windows Startup", "🚀 Windows Açılışında Başlat"));
             startupItem.CheckOnClick = true;
             startupItem.Checked = ConfigManager.IsStartupEnabled();
             startupItem.Click += (s, e) =>
@@ -290,10 +336,12 @@ namespace Zen
             contextMenu.Items.Add(startupItem);
 
             // Single click to open toggle
-            ToolStripMenuItem singleClickItem = new ToolStripMenuItem("🖱️ Tek Tıklamayla Aç");
+            ToolStripMenuItem singleClickItem = new ToolStripMenuItem(Lang.T("🖱️ Single-Click to Open Items", "🖱️ Tek Tıklamayla Aç"));
             singleClickItem.CheckOnClick = true;
             singleClickItem.Checked = _config.SingleClickToOpen;
-            singleClickItem.ToolTipText = "İşaretlenirse dosyalar tek tıklamayla, işaretli değilse standart çift tıklamayla açılır.";
+            singleClickItem.ToolTipText = Lang.T(
+                "When enabled, items open on single-click; otherwise standard double-click is used.",
+                "İşaretlenirse dosyalar tek tıklamayla, işaretli değilse standart çift tıklamayla açılır.");
             singleClickItem.Click += (s, e) =>
             {
                 _config.SingleClickToOpen = singleClickItem.Checked;
@@ -306,7 +354,7 @@ namespace Zen
             contextMenu.Items.Add(singleClickItem);
 
             // Open config file
-            ToolStripMenuItem openConfigItem = new ToolStripMenuItem("📁 Ayar Dosyasını Aç (JSON)");
+            ToolStripMenuItem openConfigItem = new ToolStripMenuItem(Lang.T("📁 Open Config File (JSON)", "📁 Ayar Dosyasını Aç (JSON)"));
             openConfigItem.Click += (s, e) =>
             {
                 string configPath = ConfigManager.ConfigPath;
@@ -318,7 +366,7 @@ namespace Zen
             contextMenu.Items.Add(openConfigItem);
 
             // Open folder
-            ToolStripMenuItem openFolderItem = new ToolStripMenuItem("📂 Uygulama Klasörünü Aç");
+            ToolStripMenuItem openFolderItem = new ToolStripMenuItem(Lang.T("📂 Open Application Folder", "📂 Uygulama Klasörünü Aç"));
             openFolderItem.Click += (s, e) =>
             {
                 Process.Start("explorer.exe", AppDomain.CurrentDomain.BaseDirectory);
@@ -326,12 +374,12 @@ namespace Zen
             contextMenu.Items.Add(openFolderItem);
 
             // Check for updates
-            ToolStripMenuItem checkUpdateItem = new ToolStripMenuItem("🔄 Güncellemeleri Denetle");
+            ToolStripMenuItem checkUpdateItem = new ToolStripMenuItem(Lang.T("🔄 Check for Updates", "🔄 Güncellemeleri Denetle"));
             checkUpdateItem.Click += (s, e) => UpdateChecker.CheckForUpdateAsync(_trayIcon, isManual: true);
             contextMenu.Items.Add(checkUpdateItem);
 
             // GitHub developer profile
-            ToolStripMenuItem devProfileItem = new ToolStripMenuItem("🌐 Geliştirici Sayfası (GitHub)");
+            ToolStripMenuItem devProfileItem = new ToolStripMenuItem(Lang.T("🌐 Developer Page (GitHub)", "🌐 Geliştirici Sayfası (GitHub)"));
             devProfileItem.Click += (s, e) =>
             {
                 try { Process.Start(new ProcessStartInfo(AboutDialog.DeveloperGitHubUrl) { UseShellExecute = true }); } catch { }
@@ -347,7 +395,7 @@ namespace Zen
             contextMenu.Items.Add(projectRepoItem);
 
             // About
-            ToolStripMenuItem aboutItem = new ToolStripMenuItem("ℹ️ Zen Fence Hakkında");
+            ToolStripMenuItem aboutItem = new ToolStripMenuItem(Lang.T("ℹ️ About Zen Fence", "ℹ️ Zen Fence Hakkında"));
             aboutItem.Click += (s, e) =>
             {
                 Dispatcher.BeginInvoke(new Action(() =>
@@ -361,16 +409,15 @@ namespace Zen
             contextMenu.Items.Add(new ToolStripSeparator());
 
             // Exit
-            ToolStripMenuItem exitItem = new ToolStripMenuItem("🚪 Çıkış");
+            ToolStripMenuItem exitItem = new ToolStripMenuItem(Lang.T("🚪 Exit", "🚪 Çıkış"));
             exitItem.Click += (s, e) => ExitApplication();
             contextMenu.Items.Add(exitItem);
 
-            _trayIcon.ContextMenuStrip = contextMenu;
-
-            _trayIcon.DoubleClick += (s, e) =>
+            if (_trayIcon.ContextMenuStrip != null)
             {
-                ToggleAllGroups();
-            };
+                try { _trayIcon.ContextMenuStrip.Dispose(); } catch { }
+            }
+            _trayIcon.ContextMenuStrip = contextMenu;
         }
 
         private void SetupMouseHook(bool enable)
@@ -677,7 +724,11 @@ namespace Zen
 
         private void AddNewGroup()
         {
-            string title = InputDialog.Show(null, "Yeni Zen Grubu Oluştur", "Yeni Zen grubu için bir başlık belirleyin:", "Yeni Zen Grubu");
+            string title = InputDialog.Show(
+                null,
+                Lang.T("Create New Zen Fence", "Yeni Zen Grubu Oluştur"),
+                Lang.T("Enter a title for the new Zen fence:", "Yeni Zen grubu için bir başlık belirleyin:"),
+                Lang.T("New Zen Fence", "Yeni Zen Grubu"));
             if (string.IsNullOrEmpty(title))
             {
                 return;

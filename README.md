@@ -1,99 +1,74 @@
-# 📦 Zen Fence - Desktop Icon Organizer & Fence Manager
+<div align="center">
 
-**Developer:** [Serkan ŞENTÜRK](https://github.com/836982756578)  
-**Copyright:** © 2026 Serkan ŞENTÜRK. All Rights Reserved.  
-**License:** MIT  
-**Platform:** Windows 10 / 11 (64-bit & 32-bit Portable)  
+# ☯️ Zen Fence
 
-> Organize desktop icons into clean, translucent shading areas (fences). Portable and ultra-lightweight alternative to Stardock Fences.
+### Ultra-Lightweight Acrylic Desktop Icon Organizer & Live Folder Portals for Windows 10/11
 
----
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/836982756578/Zen-Fence)
+[![Languages](https://img.shields.io/badge/Languages-English%20%7C%20T%C3%BCrk%C3%A7e-6366F1?style=for-the-badge)](https://github.com/836982756578/Zen-Fence)
+[![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
+[![Latest Release](https://img.shields.io/github/v/release/836982756578/Zen-Fence?style=for-the-badge&label=Download%20Latest&color=0EA5E9)](https://github.com/836982756578/Zen-Fence/releases/latest)
 
-## 🇬🇧 English Documentation
+<br />
 
-### ✨ Key Features
-* 🗂️ **Custom Shaded Fences:** Group shortcuts, documents, and tools into labeled, movable containers.
-* 🚪 **Folder Portals:** Display contents of any folder directly on your desktop.
-* 👻 **Roll-Up Mode:** Double-click a fence title bar to roll it up and save desktop space.
-* 🪶 **High Performance:** Zero background CPU usage and low RAM.
+<img src="docs/screenshots/showcase.png" width="100%" alt="Zen Fence Desktop Organizer Showcase" />
 
-### 📥 Download & Usage
-1. Download the latest portable .exe from the [Releases](https://github.com/836982756578/Zen-Fence/releases) section.
-2. Run directly — no installer or administrative privileges required.
-3. Enjoy an ultra-lightweight, native Windows experience!
+</div>
 
 ---
 
-## 🇹🇷 Türkçe Açıklama
+## ✨ Overview
 
-# ☯️ Zen Fence - Masaüstü Düzenleyici & Çit Yöneticisi
-
-**Geliştirici:** Serkan ŞENTÜRK  
-**Telif Hakkı:** © 2026 Serkan ŞENTÜRK. Tüm Hakları Saklıdır.  
-**Sürüm:** v1.0.1 Portable (Taşınabilir)
-
-[![Download ZenFence](https://img.shields.io/badge/İndir-ZenFence.exe%20(v1.0.1)-blue?style=for-the-badge&logo=windows)](https://github.com/836982756578/Zen-Fence/releases/download/v1.0.1/ZenFence.exe)
-[![Release](https://img.shields.io/github/v/release/836982756578/Zen-Fence?style=for-the-badge&color=green)](https://github.com/836982756578/Zen-Fence/releases/tag/v1.0.1)
+**Zen Fence** is a 100% standalone, zero-install portable desktop organizer for Windows 10 and Windows 11. Built in native C# WPF with hardware-accelerated Windows Acrylic blur and an ultra-low memory footprint (~3–5 MB RAM), it lets you group desktop shortcuts, pin live-synced Folder Portals, roll fences up to screen edges, and double-click the desktop to hide icons instantly.
 
 ---
 
-Windows için %100 bağımsız, sıfır kurulum gerektiren, hafif, ultra düşük bellek tüketen (~3.5 MB) profesyonel masaüstü düzenleyici ve canlı klasör portalı.
+## 🚀 Key Features
+
+| Feature | Description |
+| :--- | :--- |
+| 🌐 **English & Turkish (`EN / TR`) Support** | Built-in bilingual UI with instant `EN / TR` switching from the system tray, fence context menu, or About dialog. Persists your choice automatically in `%APPDATA%\ZenFence\lang.txt`. |
+| 🧊 **Real Windows Acrylic Blur** | Hardware-accelerated frosted glass shading behind each fence with customizable color themes and opacity sliders. |
+| 📑 **Tabbed Fence Groups** | Combine multiple categories (e.g., `🚀 Productivity`, `🎮 Games`, `🛠️ Dev Tools`) inside a single fence with one-click tab switching. |
+| 📂 **Live Folder Portals** | Mirror any folder on your PC directly onto the desktop with real-time `FileSystemWatcher` synchronization. |
+| 🔍 **Instant In-Fence Search (`Ctrl+F`)** | Filter shortcuts and files inside any fence in real time with a sleek inline search bar. |
+| 🖱️ **Desktop Double-Click Quick-Hide** | Double-click empty desktop wallpaper to instantly hide or restore desktop icons, Zen fences, or both. |
+| 🔼 **Smart Edge Roll-Up (Zen Roll-Up)** | Dock a fence to any screen edge to automatically collapse it into a slim title bar; hover to smoothly expand. |
+| ⚡ **Auto-Organize Desktop Files** | Automatically routes newly dropped images, documents, and installers into dedicated Zen fences. |
+| 👁️ **3 View Modes & Smart Sorting** | Switch between Large Icons (`48×48`), Compact Icons (`32×32`), and Details List view; sort by Name, Date, or Type. |
+| 💾 **Layout Snapshots & Position Lock** | Lock fence positions/sizes against accidental drags and save/restore full desktop layout snapshots anytime. |
+| 🪶 **Zero-Install Portable (~5 MB RAM)** | Runs directly from a single `.exe` with built-in working-set trimming and zero background CPU bloat. |
 
 ---
 
-## 🌟 Tüm Özellikler
+## 📥 Installation & Usage
 
-1. **🖱️ Masaüstüne Çift Tıklamayla Masaüstü Simgelerini Gizleme (Desktop Quick-Hide Icons):**
-   * Masaüstünün boş bir alanına (duvar kağıdına) çift tıkladığınızda masaüstündeki simgeler akıcı bir geçişle anında gizlenir ve tertemiz bir duvar kağıdı görünümü elde edilir; tekrar çift tıkladığınızda geri gelir.
-   * Sistem tepsisi menüsünden eylem tercihi (Masaüstü Simgeleri, Zen Grupları veya Her İkisi) isteğe göre değiştirilebilir.
-
-2. **🔒 Konumu ve Boyutu Kilitleme (Lock Position):**
-   * Düzeninizi sabitlemek için sağ tık menüsünden *"🔒 Konumu ve Boyutu Kilitle"* seçeneğini işaretleyerek grubun farenin yanlışlıkla kaydırmasına karşı kilitlenmesini sağlayabilirsiniz.
-
-3. **🔍 Grup İçi Hızlı Arama & Filtreleme (Ctrl+F):**
-   * `Ctrl+F` ile anında arama kutusunu açıp dosyalarınızı ve oyunlarınızı gerçek zamanlı filtreleyebilirsiniz.
-
-3. **🧊 Gerçek Akrilik Buzlu Cam Efekti (Windows Acrylic / Blur Behind):**
-   * Windows 10/11 donanım hızlandırmalı derinlik ve arkadaki duvar kağıdını bulanıklaştıran gerçek mat cam efekti.
-
-4. **🔤 Akıllı Sıralama (Sort By):**
-   * Simgeleri tek tıkla *İsme Göre (A-Z / Z-A)*, *Değiştirilme Tarihine Göre* veya *Dosya Türüne Göre* sıralama.
-
-5. **👁️ 3 Farklı Görünüm Modu (View Modes):**
-   * **Büyük Simgeler (48x48):** Klasik geniş masaüstü görünümü (1:1 kristal netliğinde).
-   * **Kompakt Simgeler (32x32):** Orta boy simgeler ile alan tasarrufu.
-   * **Liste / Ayrıntı Görünümü:** Çok sayıda dosya içeren klasör portalları için satır satır liste.
-
-6. **📑 Sekmeli Gruplar (Tabbed Groups):**
-   * Bir grupta birden fazla sekme oluşturarak `[ 🎮 Oyunlar ] [ 📁 Belgeler ] [ + ]` sekmeleri arasında tek tıkla geçiş yapabilirsiniz.
-
-7. **🎨 Başlık İkonu ve Özel Emoji Seçimi:**
-   * Grubun başlığına özel emojiler atayabilirsiniz (🎮, 📁, 🚀, 💼, 🎵, ⭐ vb.).
-
-8. **⚡ Masaüstünü Otomatik Sınıflandırma (Auto-Organize):**
-   * Masaüstünüze gelen yeni görselleri, belgeleri ve programları otomatik olarak ilgili Zen gruplarına yerleştirir.
-
-9. **💾 Masaüstü Düzeni Yedekleme & Geri Yükleme (Snapshot):**
-   * Sistem tepsisi menüsünden tüm pencerelerin konum ve ayarlarını tek tıkla yedekleyebilir ve geri yükleyebilirsiniz.
-
-10. **📂 Canlı Klasör Portalı (Folder Portal):**
-    * Bilgisayarınızdaki herhangi bir klasörün içeriğini gerçek zamanlı (**FileSystemWatcher**) olarak pencere içinde listeler.
-
-11. **⚡ Kenara Yaslanınca Akışkan Otomatik Katlanma (Zen Roll-up):**
-    * Ekran kenarına yaslandığında otomatik katlanır, fare geldiğinde pürüzsüzce açılır.
-
-12. **↔️ Serbest Kenar ve Köşe Boyutlandırma:**
-    * Sağ, sol, alt kenarlardan ve köşelerden serbestçe boyutlandırılabilir.
-
-13. **⚡ Ultra Düşük Bellek Tüketimi (~3-5 MB):**
-    * Yerleşik Windows Çalışma Kümesi budama mekanizması sayesinde sistem kaynaklarını tüketmez.
+1. Download the latest portable executable (`ZenFence.exe`) from the [Latest Release](https://github.com/836982756578/Zen-Fence/releases/latest) page.
+2. Run `ZenFence.exe` directly — no installer or administrator privileges required.
+3. Right-click any fence header or the **☯️ System Tray icon** to:
+   - Switch language between **English (`EN`)** and **Türkçe (`TR`)**.
+   - Create new fences, add tabs, or link a **Live Folder Portal**.
+   - Customize Acrylic glass colors, opacity, auto-organize rules, and layout snapshots.
 
 ---
 
-## 🛠️ Yeniden Derleme
+## 🛠️ Build from Source
+
+Zen Fence compiles directly using the built-in Windows .NET Framework 4.0 C# compiler (`csc.exe`) with zero external SDK dependencies:
+
 ```powershell
+git clone https://github.com/836982756578/Zen-Fence.git
+cd Zen-Fence
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
-Çıktı dosyaları:
+
+Build outputs:
 - `ZenFence.exe`
-- `Zen.exe`
+- `Zen.exe` (compatibility copy)
+
+---
+
+## 📄 License
+
+Developed by **[Serkan ŞENTÜRK](https://github.com/836982756578)**.  
+Released under the [MIT License](LICENSE).

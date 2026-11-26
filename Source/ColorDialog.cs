@@ -27,7 +27,7 @@ namespace Zen
             SelectedColorHex = string.IsNullOrEmpty(currentColorHex) ? "#181820" : currentColorHex;
             SelectedOpacity = currentOpacity < 0.1 ? 0.38 : currentOpacity;
 
-            Title = "Renk ve Görünüm Ayarları";
+            Title = Lang.T("Color & Appearance Settings", "Renk ve Görünüm Ayarları");
             Width = 420;
             Height = 360;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
@@ -57,7 +57,7 @@ namespace Zen
             // Title
             TextBlock titleBlock = new TextBlock
             {
-                Text = "Zen Grubu Görünümü ve Renk",
+                Text = Lang.T("Zen Fence Appearance & Color", "Zen Grubu Görünümü ve Renk"),
                 FontWeight = FontWeights.Bold,
                 FontSize = 16,
                 Foreground = Brushes.White,
@@ -68,7 +68,7 @@ namespace Zen
             // Preview Box
             TextBlock previewLabel = new TextBlock
             {
-                Text = "Önizleme:",
+                Text = Lang.T("Preview:", "Önizleme:"),
                 FontSize = 12,
                 Foreground = new SolidColorBrush(Color.FromRgb(180, 180, 190)),
                 Margin = new Thickness(0, 0, 0, 6)
@@ -85,7 +85,7 @@ namespace Zen
             };
             TextBlock previewText = new TextBlock
             {
-                Text = "Örnek Zen Görünümü (Yarı Saydam)",
+                Text = Lang.T("Sample Zen Fence (Translucent)", "Örnek Zen Görünümü (Yarı Saydam)"),
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center,
                 Foreground = Brushes.White,
@@ -97,7 +97,7 @@ namespace Zen
             // Color Presets
             TextBlock colorsLabel = new TextBlock
             {
-                Text = "Renk Teması Seçin:",
+                Text = Lang.T("Choose Color Theme:", "Renk Teması Seçin:"),
                 FontSize = 12,
                 Foreground = new SolidColorBrush(Color.FromRgb(180, 180, 190)),
                 Margin = new Thickness(0, 0, 0, 8)
@@ -141,7 +141,7 @@ namespace Zen
 
             TextBlock opacityLabel = new TextBlock
             {
-                Text = "Opaklık: ",
+                Text = Lang.T("Opacity: ", "Opaklık: "),
                 FontSize = 12,
                 Foreground = new SolidColorBrush(Color.FromRgb(180, 180, 190)),
                 VerticalAlignment = VerticalAlignment.Center,
@@ -189,7 +189,7 @@ namespace Zen
 
             Button cancelBtn = new Button
             {
-                Content = "İptal",
+                Content = Lang.T("Cancel", "İptal"),
                 Width = 85,
                 Height = 32,
                 Margin = new Thickness(0, 0, 10, 0),
@@ -207,7 +207,7 @@ namespace Zen
 
             Button okBtn = new Button
             {
-                Content = "Uygula",
+                Content = Lang.T("Apply", "Uygula"),
                 Width = 85,
                 Height = 32,
                 Foreground = Brushes.White,
